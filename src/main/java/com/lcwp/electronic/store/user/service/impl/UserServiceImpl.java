@@ -1,10 +1,22 @@
 package com.lcwp.electronic.store.user.service.impl;
 
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.NoSuchFileException;
+import java.nio.file.Paths;
 import java.util.List;
 
+import javax.validation.Path;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Service;
 
+import com.lcwp.electronic.store.common.helper.Helper;
 import com.lcwp.electronic.store.common.mapper.Mapper;
+import com.lcwp.electronic.store.common.util.PageableResponse;
 import com.lcwp.electronic.store.common.util.UuidUtil;
 import com.lcwp.electronic.store.user.dao.UserDao;
 import com.lcwp.electronic.store.user.dto.UserDto;
@@ -23,6 +35,12 @@ public class UserServiceImpl implements UserService {
 	private final UserDao userDao;
 
 	private final Mapper mapper;
+	
+	@Value("${user.profile.image.path}")
+	private String imageUploadPath;
+	
+	
+	Logger logger=LoggerFactory.getLogger(UserServiceImpl.class);
 
 	@Override
 	public UserModel createUser(UserDto userDto) {
@@ -58,6 +76,22 @@ public class UserServiceImpl implements UserService {
 	@Override
 	public void deleteUser(String uuid) {
 		User user = userDao.getUserByUuid(uuid);
+		
+		// Delete the user's profile image if it exists
+		String fullPath=imageUploadPath + user.getImageUrl();
+		
+		
+		try {
+			java.nio.file.Path path = Paths.get(fullPath);
+			Files.delete(path);
+		} catch (NoSuchFileException e) {
+			logger.info("File not found: " + fullPath);
+			e.printStackTrace();
+		}catch (IOException e) {
+			logger.error("Error deleting file: " + fullPath, e);
+			e.printStackTrace();
+		}
+		
 		userDao.deleteUser(user);
 	}
 
@@ -68,11 +102,13 @@ public class UserServiceImpl implements UserService {
 	}
 
 	@Override
-	public List<UserModel> getAllUsers() {
+	public PageableResponse<UserModel> getAllUsers(int pageNumber, int pageSize, String sortBy, String sortDir) {
 
-		List<User> users = userDao.getAllUsers();
+		Page<User> page = userDao.getAllUsers(pageNumber, pageSize, sortBy, sortDir);
 
-		return mapper.mapList(users, UserModel.class);
+		PageableResponse<UserModel> response = Helper.getPageableResponse(page, UserModel.class);
+
+		return response;
 	}
 
 	@Override
@@ -85,6 +121,15 @@ public class UserServiceImpl implements UserService {
 	public List<UserModel> searchUser(String keyword) {
 		List<User> users = userDao.searchUser(keyword);
 		return mapper.mapList(users, UserModel.class);
+	}
+
+	@Override
+	public void updateUserImage(String userUuid, String uploadFile) {
+		User user = userDao.getUserByUuid(userUuid);
+		user.setImageUrl(uploadFile);
+		User updateUser = userDao.updateUser(user);
+		log.info("User image updated successfully for user: {}", updateUser.getUuid());
+
 	}
 
 }

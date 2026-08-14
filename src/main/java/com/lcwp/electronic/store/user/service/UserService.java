@@ -2,6 +2,7 @@ package com.lcwp.electronic.store.user.service;
 
 import java.util.List;
 
+import com.lcwp.electronic.store.common.util.PageableResponse;
 import com.lcwp.electronic.store.user.dto.UserDto;
 import com.lcwp.electronic.store.user.model.UserModel;
 
@@ -20,13 +21,16 @@ public interface UserService {
 	UserModel getUserByUuid(String uuid);
 
 	// get all users
-	List<UserModel> getAllUsers();
+	PageableResponse<UserModel> getAllUsers(int pageNumber, int pageSize, String sortBy, String sortDir);
 
 	// get user by email
 	UserModel getUserByEmail(String email);
 
 	// search user
 	List<UserModel> searchUser(String keyword);
+
+	// update user image
+	void updateUserImage(String userUuid, String uploadFile);
 
 	// ohter user related operations
 

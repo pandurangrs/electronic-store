@@ -2,8 +2,13 @@ package com.lcwp.electronic.store.user.dao.impl;
 
 import java.util.List;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Repository;
 
+import com.lcwp.electronic.store.common.exception.ResourceNotFoundException;
 import com.lcwp.electronic.store.user.dao.UserDao;
 import com.lcwp.electronic.store.user.entity.User;
 import com.lcwp.electronic.store.user.repository.UserRepository;
@@ -24,7 +29,7 @@ public class UserDaoImpl implements UserDao {
 	@Override
 	public User getUserByUuid(String uuid) {
 		return userRepository.findByUuid(uuid)
-				.orElseThrow(() -> new RuntimeException("User not found this uuid : " + uuid));
+				.orElseThrow(() -> new ResourceNotFoundException("User not found this uuid : " + uuid));
 
 	}
 
@@ -37,7 +42,7 @@ public class UserDaoImpl implements UserDao {
 	@Override
 	public User getUserByEmail(String email) {
 		return userRepository.findByEmail(email)
-				.orElseThrow(() -> new RuntimeException("User not found by this email : " + email));
+				.orElseThrow(() -> new ResourceNotFoundException("User not found by this email : " + email));
 	}
 
 	@Override
@@ -47,8 +52,12 @@ public class UserDaoImpl implements UserDao {
 	}
 
 	@Override
-	public List<User> getAllUsers() {
-		return userRepository.findAll();
+	public Page<User> getAllUsers(int pageNumber, int pageSize, String sortBy, String sortDir) {
+		
+		Sort sort = (sortBy.equalsIgnoreCase("desc"))?(Sort.by(sortBy).descending()):(Sort.by(sortBy).ascending());
+		//PageNumber default start from 0 and pageSize default is 10
+		Pageable pageable=PageRequest.of(pageNumber, pageSize,sort);
+		return userRepository.findAll(pageable);
 	}
 
 	@Override

@@ -30,7 +30,7 @@ public class Mapper {
 		List<T> targetList = new ArrayList<>();
 
 		try {
-			targetList = sourceList.stream().map(source -> modelMapper.map(sourceList, targetClass))
+			targetList = sourceList.stream().map(source -> modelMapper.map(source, targetClass))
 					.collect(Collectors.toList());
 		} catch (Exception e) {
 			throw new RuntimeException("Error occurred while mapping list of objects: " + e.getMessage(), e);
