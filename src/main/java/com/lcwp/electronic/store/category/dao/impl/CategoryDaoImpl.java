@@ -42,7 +42,7 @@ public class CategoryDaoImpl implements CategoryDao {
 
 	@Override
 	public Page<Category> getAllCategories(int pageNumber, int pageSize, String sortBy, String sortDir) {
-		Sort sort = (sortBy.equalsIgnoreCase("desc")) ? (Sort.by(sortBy).descending()) : (Sort.by(sortBy).ascending());
+		Sort sort = (sortDir.equalsIgnoreCase("desc")) ? (Sort.by(sortBy).descending()) : (Sort.by(sortBy).ascending());
 		Pageable pageable = PageRequest.of(pageNumber, pageSize, sort);
 
 		return categoryRepository.findAll(pageable);

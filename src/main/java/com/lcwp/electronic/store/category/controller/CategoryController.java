@@ -28,6 +28,9 @@ import com.lcwp.electronic.store.common.constant.UrlMapping;
 import com.lcwp.electronic.store.common.service.FileService;
 import com.lcwp.electronic.store.common.util.ImageResponse;
 import com.lcwp.electronic.store.common.util.PageableResponse;
+import com.lcwp.electronic.store.product.dto.ProductDto;
+import com.lcwp.electronic.store.product.model.ProductModel;
+import com.lcwp.electronic.store.product.service.ProductService;
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -39,6 +42,8 @@ import lombok.extern.slf4j.Slf4j;
 public class CategoryController {
 
 	private final CategoryService categoryService;
+
+	private final ProductService productService;
 
 	@Value("${category.profile.image.path}")
 	private String imageUploadPath;
@@ -125,6 +130,39 @@ public class CategoryController {
 		StreamUtils.copy(resource, response.getOutputStream());
 
 		return new ResponseEntity<>(HttpStatus.OK);
+	}
+
+	@PostMapping(UrlMapping.CREATE_PRODUCT_WITH_CATEGORY)
+	public ResponseEntity<ProductModel> createProductWithCategoryUuid(@RequestBody ProductDto productDto,
+			@PathVariable String categoryUuid) {
+		log.info("Request to create product with category: {}", productDto);
+
+		ProductModel productModel = productService.createProductWithCategory(productDto, categoryUuid);
+
+		return new ResponseEntity<>(productModel, HttpStatus.CREATED);
+
+	}
+
+	@PutMapping(UrlMapping.UPDATE_CATEGORY_WITH_PRODUCT)
+	public ResponseEntity<ProductModel> updateCategoryInProduct(@PathVariable String categoryUuid,
+			@PathVariable String productUuid) {
+		log.info("Request to update category in product: {} {}", categoryUuid, productUuid);
+
+		ProductModel productModel = productService.updateCategoryWithProduct(categoryUuid, productUuid);
+		return new ResponseEntity<>(productModel, HttpStatus.OK);
+	}
+
+	@GetMapping(UrlMapping.GET_PRODUCTS_USING_CATEGORY_UUID)
+	public ResponseEntity<PageableResponse<ProductModel>> getProductsUsingCategoryUuid(
+			@PathVariable String categoryUuid, @RequestParam(defaultValue = "1", required = false) int pageNumber,
+			@RequestParam(defaultValue = "10", required = false) int pageSize,
+			@RequestParam(defaultValue = "title", required = false) String sortBy,
+			@RequestParam(defaultValue = "asc", required = false) String sortDir) {
+		PageableResponse<ProductModel> pageableResponse = productService.getProductsWithCategoryUuid(categoryUuid,
+				pageSize, pageNumber, sortBy, sortDir);
+		
+		return new ResponseEntity<>(pageableResponse,HttpStatus.OK);
+
 	}
 
 }
