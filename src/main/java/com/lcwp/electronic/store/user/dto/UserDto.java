@@ -36,6 +36,6 @@ public class UserDto {
 	
 	private Gender gender;
 
-	@ImageNameValid
-	private String imageUrl;
+//	@ImageNameValid
+//	private String imageUrl;
 }

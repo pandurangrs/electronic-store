@@ -20,15 +20,28 @@ public class UrlMapping {
 	public static final String CATEGORY_UUID = CATEGORY + "/{categoryUuid}";
 	public static final String UPLOAD_CATEGORY_IMAGE = "category/image/upload/{categoryUuid}";
 	public static final String SERVE_CATEGORY_IMAGE = "category/image/{categoryUuid}";
-	public static final String CREATE_PRODUCT_WITH_CATEGORY=CATEGORY+"/{categoryUuid}/create/products";
-	public static final String UPDATE_CATEGORY_WITH_PRODUCT=CATEGORY+"/{categoryUuid}/update/{productUuid}";
-	public static final String GET_PRODUCTS_USING_CATEGORY_UUID=CATEGORY+"/{categoryUuid}/get/products";
-	
-	
+	public static final String CREATE_PRODUCT_WITH_CATEGORY = CATEGORY + "/{categoryUuid}/create/products";
+	public static final String UPDATE_CATEGORY_WITH_PRODUCT = CATEGORY + "/{categoryUuid}/update/{productUuid}";
+	public static final String GET_PRODUCTS_USING_CATEGORY_UUID = CATEGORY + "/{categoryUuid}/get/products";
+
 	// Product
 	public static final String PRODUCT = "products";
 	public static final String PRODUCT_UUID = PRODUCT + "/{productUuid}";
-	public static final String GET_LIVE_PRODUCT="get-live-products";
-	public static final String UPLOAD_PRODUCT_IMAGE="product/image/upload/{productUuid}";
-	public static final String SERVE_PRODUCT_IMAGE="product/image/{productUuid}";
+	public static final String GET_LIVE_PRODUCT = "get-live-products";
+	public static final String UPLOAD_PRODUCT_IMAGE = "product/image/upload/{productUuid}";
+	public static final String SERVE_PRODUCT_IMAGE = "product/image/{productUuid}";
+
+	// cart
+	public static final String CART = "carts";
+	public static final String CART_UUID = CART + "/{cartUuid}";
+	public static final String ADD_ITEM_TO_CART = CART + "/add-item-to-cart";
+	public static final String REMOVE_ITEM_FROM_CART = CART + "/remove-item-from-cart";
+	public static final String CLEAR_CART = CART + "/clear-cart";
+	
+	//orders
+	public static final String ORDER = "orders";
+	public static final String ORDER_UUID = ORDER + "/{orderUuid}";
+	public static final String ORDER_LIST = "get-orders";
+	
+
 }

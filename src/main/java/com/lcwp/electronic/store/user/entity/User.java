@@ -1,14 +1,20 @@
 package com.lcwp.electronic.store.user.entity;
 
+import java.util.List;
+
+import javax.persistence.CascadeType;
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.EnumType;
 import javax.persistence.Enumerated;
+import javax.persistence.FetchType;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
+import javax.persistence.OneToMany;
 import javax.persistence.Table;
 
+import com.lcwp.electronic.store.order.entity.Order;
 import com.lcwp.electronic.store.user.constant.Gender;
 
 import lombok.AllArgsConstructor;
@@ -52,4 +58,7 @@ public class User {
 	
 	@Column
 	private String imageUrl;
+	
+	@OneToMany(mappedBy = "user",cascade = CascadeType.ALL,fetch = FetchType.LAZY)
+	private List<Order> orders;
 }

@@ -64,7 +64,7 @@ public class UserServiceImpl implements UserService {
 		user.setAbout(userDto.getAbout());
 		user.setEmail(userDto.getEmail());
 		user.setGender(userDto.getGender());
-		user.setImageUrl(userDto.getImageUrl());
+//		user.setImageUrl(userDto.getImageUrl());
 		user.setName(userDto.getName());
 //		user.setPassword(userDto.getPassword());
 
