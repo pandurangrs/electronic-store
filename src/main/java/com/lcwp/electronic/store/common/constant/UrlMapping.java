@@ -6,6 +6,9 @@ public class UrlMapping {
 	}
 
 	public static final String BASE_URL = "/api/v1/";
+	
+	
+	public static final String LOGIN="login";
 
 	// User
 	public static final String USER = "users";
@@ -14,6 +17,7 @@ public class UrlMapping {
 	public static final String GET_SEARCH_USER_BY_KEYWORD = "get-user-by-keyword";
 	public static final String UPLOAD_USER_IMAGE = "user/image/upload/{userUuid}";
 	public static final String SERVE_USER_IMAGE = "user/image/{userUuid}";
+	
 
 	// Category
 	public static final String CATEGORY = "categories";
