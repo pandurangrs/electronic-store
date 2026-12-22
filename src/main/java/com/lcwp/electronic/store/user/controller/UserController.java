@@ -11,6 +11,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.util.StreamUtils;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -66,6 +67,7 @@ public class UserController {
 
 	// delete
 	@DeleteMapping(UrlMapping.USER_UUID)
+	@PreAuthorize("ADMIN")
 	public ResponseEntity<ApiResponseMessage> deleteUser(@PathVariable String userUuid) {
 		userService.deleteUser(userUuid);
 

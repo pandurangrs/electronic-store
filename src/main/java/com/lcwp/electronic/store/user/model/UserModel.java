@@ -1,5 +1,8 @@
 package com.lcwp.electronic.store.user.model;
 
+import java.util.HashSet;
+import java.util.Set;
+
 import com.lcwp.electronic.store.user.constant.Gender;
 
 import lombok.AllArgsConstructor;
@@ -30,5 +33,7 @@ public class UserModel {
 	private Gender gender;
 	
 	private String imageUrl;
+	
+	private Set<RoleModel> roles = new HashSet<>();
 
 }

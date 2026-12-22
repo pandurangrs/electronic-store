@@ -20,8 +20,10 @@ import com.lcwp.electronic.store.common.util.PageableResponse;
 import com.lcwp.electronic.store.common.util.UuidUtil;
 import com.lcwp.electronic.store.user.dao.UserDao;
 import com.lcwp.electronic.store.user.dto.UserDto;
+import com.lcwp.electronic.store.user.entity.Role;
 import com.lcwp.electronic.store.user.entity.User;
 import com.lcwp.electronic.store.user.model.UserModel;
+import com.lcwp.electronic.store.user.repository.RoleRepository;
 import com.lcwp.electronic.store.user.service.UserService;
 
 import lombok.RequiredArgsConstructor;
@@ -35,15 +37,17 @@ public class UserServiceImpl implements UserService {
 	private final UserDao userDao;
 
 	private final Mapper mapper;
-	
+
 	@Value("${user.profile.image.path}")
 	private String imageUploadPath;
-	
+
 	@Autowired
 	private PasswordEncoder passwordEncoder;
-	
-	
-	Logger logger=LoggerFactory.getLogger(UserServiceImpl.class);
+
+	@Autowired
+	private RoleRepository roleRepository;
+
+	Logger logger = LoggerFactory.getLogger(UserServiceImpl.class);
 
 	@Override
 	public UserModel createUser(UserDto userDto) {
@@ -56,6 +60,11 @@ public class UserServiceImpl implements UserService {
 		User user = mapper.map(userDto, User.class);
 		user.setUuid(UuidUtil.getUuid());
 		user.setPassword(passwordEncoder.encode(userDto.getPassword()));
+
+		Role role = roleRepository.findByRoleName("ROLE_NORMAL");
+
+		user.getRoles().add(role);
+
 		user = userDao.createUser(user);
 		log.info("user saved Successfully.");
 		return mapper.map(user, UserModel.class);
@@ -79,22 +88,26 @@ public class UserServiceImpl implements UserService {
 	@Override
 	public void deleteUser(String uuid) {
 		User user = userDao.getUserByUuid(uuid);
-		
-		// Delete the user's profile image if it exists
-		String fullPath=imageUploadPath + user.getImageUrl();
+
 		
 		
-		try {
-			java.nio.file.Path path = Paths.get(fullPath);
-			Files.delete(path);
-		} catch (NoSuchFileException e) {
-			logger.info("File not found: " + fullPath);
-			e.printStackTrace();
-		}catch (IOException e) {
-			logger.error("Error deleting file: " + fullPath, e);
-			e.printStackTrace();
+		if(user.getImageUrl()!=null) {
+			// Delete the user's profile image if it exists
+			String fullPath = imageUploadPath + user.getImageUrl();
+			try {
+				java.nio.file.Path path = Paths.get(fullPath);
+				Files.delete(path);
+			} catch (NoSuchFileException e) {
+				logger.info("File not found: " + fullPath);
+				e.printStackTrace();
+			} catch (IOException e) {
+				logger.error("Error deleting file: " + fullPath, e);
+				e.printStackTrace();
+			}
 		}
-		
+
+	
+
 		userDao.deleteUser(user);
 	}
 
