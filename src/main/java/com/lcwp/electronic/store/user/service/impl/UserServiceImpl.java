@@ -5,6 +5,7 @@ import java.nio.file.Files;
 import java.nio.file.NoSuchFileException;
 import java.nio.file.Paths;
 import java.util.List;
+import java.util.Optional;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -146,6 +147,11 @@ public class UserServiceImpl implements UserService {
 		User updateUser = userDao.updateUser(user);
 		log.info("User image updated successfully for user: {}", updateUser.getUuid());
 
+	}
+
+	@Override
+	public Optional<User> getTheUserByEmail(String email) {
+		return userDao.getTheUserByEmail(email);
 	}
 
 }

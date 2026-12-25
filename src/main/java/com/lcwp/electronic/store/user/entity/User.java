@@ -80,6 +80,9 @@ public class User implements UserDetails {
 	private Set<Role> roles = new HashSet<>();
 	
 	
+//	private String provider;
+	
+	
 	
 
 	// UserDetails methods

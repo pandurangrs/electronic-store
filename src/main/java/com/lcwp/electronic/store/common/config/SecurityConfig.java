@@ -69,7 +69,8 @@ public class SecurityConfig {
 		.permitAll()
 		.antMatchers(HttpMethod.POST, "/api/v1/users")
 		.permitAll()
-
+		.antMatchers("/api/v1/google")
+		.permitAll()
 		.antMatchers(HttpMethod.DELETE,"/api/v1/users/**").hasRole("ADMIN")
 		
 		.anyRequest()

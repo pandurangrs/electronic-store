@@ -1,11 +1,15 @@
 package com.lcwp.electronic.store.user.dto;
 
+import java.util.HashSet;
+import java.util.Set;
+
 import javax.validation.constraints.NotEmpty;
 import javax.validation.constraints.Pattern;
 import javax.validation.constraints.Size;
 
 import com.lcwp.electronic.store.common.validate.ImageNameValid;
 import com.lcwp.electronic.store.user.constant.Gender;
+import com.lcwp.electronic.store.user.entity.Role;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -37,5 +41,8 @@ public class UserDto {
 	private Gender gender;
 
 //	@ImageNameValid
-//	private String imageUrl;
+	private String imageUrl;
+	
+	
+	private Set<RoleDto> roles = new HashSet<>();
 }

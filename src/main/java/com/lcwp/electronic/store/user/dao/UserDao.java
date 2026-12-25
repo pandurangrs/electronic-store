@@ -1,6 +1,7 @@
 package com.lcwp.electronic.store.user.dao;
 
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.data.domain.Page;
 
@@ -21,5 +22,7 @@ public interface UserDao {
 	Page<User> getAllUsers(int pageNumber, int pageSize, String sortBy, String sortDir);
 
 	List<User> searchUser(String keyword);
+
+	Optional<User> getTheUserByEmail(String email);
 
 }

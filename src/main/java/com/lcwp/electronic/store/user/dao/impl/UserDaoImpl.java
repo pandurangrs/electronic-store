@@ -1,6 +1,7 @@
 package com.lcwp.electronic.store.user.dao.impl;
 
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -63,6 +64,11 @@ public class UserDaoImpl implements UserDao {
 	@Override
 	public List<User> searchUser(String keyword) {
 		return userRepository.findByNameContaining(keyword);
+	}
+
+	@Override
+	public Optional<User> getTheUserByEmail(String email) {
+		return userRepository.findByEmail(email);
 	}
 
 }
