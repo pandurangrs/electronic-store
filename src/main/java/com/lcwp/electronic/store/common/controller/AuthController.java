@@ -23,6 +23,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.google.api.client.googleapis.auth.oauth2.GoogleIdToken;
@@ -42,7 +43,11 @@ import com.lcwp.electronic.store.user.service.UserService;
 
 @RestController
 @RequestMapping(UrlMapping.BASE_URL)
-@CrossOrigin("*")
+//@CrossOrigin("*")
+//@CrossOrigin(origins = "http://localhost:4200",
+//allowedHeaders = "Authorization",
+//methods = {RequestMethod.GET,RequestMethod.POST},
+//maxAge = 3600)
 public class AuthController {
 
 	private static final Logger logger = LoggerFactory.getLogger(AuthController.class);
